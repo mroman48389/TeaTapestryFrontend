@@ -10,6 +10,8 @@
     --color-zisha-brown: #7b5446;         /* threads, outlines */
     --color-dark-mahogany-brown: #3e241d; /* top nav bar items */   
     --color-black-wash: #0b0f0d;          /* animations and transitions */
+    --color-moroccan-brown: #7b726d;      /* helper text (such as below inputs) */
+    --color-gyokuro-green: #4f7a41;       /* checkmarks for ul */
 
     /* Spacing */
     --spacing-nav: 5rem; /* equivalent to h-20 (20 * 0.25rem = 5rem)  */
@@ -25,6 +27,7 @@
     /* Text sizes. Tailwind CSS is mobile first. These should be the 
        SMALLEST versions of themselves, and we should scale up from these
        to "sm:" to "md:".  */
+    --text-helper: 0.75rem; /* 12px */
     --text-small: 0.875rem;   /* 14px */
     --text-body: 1rem;        /* 16px */
     --text-subheading: 1.125rem; /* 18px */
@@ -32,6 +35,7 @@
     --text-hero: 2rem;     /* 32px */
 
     /* Line heights */
+    --leading-helper: 1.4;
     --leading-small: 1.25;    /* tighter for UI labels */
     --leading-body: 1.625;    /* relaxed for paragraphs */
     --leading-subheading: 1.375;
@@ -39,6 +43,7 @@
     --leading-hero: 1.1;
 
     /* Letter spacing */
+    --tracking-helper: 0.02em;
     --tracking-small: 0.02em;    /* slightly wide for small text */
     --tracking-body: 0em;        /* normal */
     --tracking-heading: -0.01em; /* tighten headings */

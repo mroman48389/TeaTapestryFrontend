@@ -48,6 +48,7 @@ interface ComboBoxProps<T> {
     itemPlaceholderText?: string;
     className?: string;
 }
+
 export function ComboBox<T>({
     items,
     groups,

@@ -24,7 +24,7 @@ export default function AuthBasePage({
     };
 
     return (
-        <div className = "bg-sencha-green overflow-hidden h-screen w-screen flex flex-col items-center gap-5 p-5">
+        <div className = "bg-sencha-green overflow-y-auto h-screen w-screen flex flex-col items-center gap-5 p-5">
             <a href="/" onClick={handleNavigate}>
                 <img src = {TeaTapestryLogo} alt = "Tea Tapestry logo" width = {300} height = {113} className = "h-28.25 w-75"/>
             </a>

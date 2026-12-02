@@ -71,3 +71,11 @@
     line-height: var(--leading-small);
     letter-spacing: var(--tracking-small);
 }
+
+@utility text--helper {
+    @apply font-body text-moroccan-brown;
+
+    font-size: var(--text-helper);
+    line-height: var(--leading-helper);
+    letter-spacing: var(--tracking-helper);
+}

@@ -69,4 +69,8 @@
         background-color: color-mix(in srgb, var(--color-sencha-green), black 20%);
         color: color-mix(in srgb, var(--color-dark-mahogany-brown), black 70%);
     }
+
+    &:disabled {
+        @apply opacity-50 cursor-not-allowed;
+    }
 }

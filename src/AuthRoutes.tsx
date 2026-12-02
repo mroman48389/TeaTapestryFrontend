@@ -42,13 +42,22 @@ export function AuthRoutes({ onNavigate }: AuthRoutesProps) {
                     element = {<Navigate to={routeSegments.logIn} replace />}
                 />
 
-                <Route path = {routeSegments.signUp} element={<SignUpPage />} />
+                <Route
+                    path = {routeSegments.signUp}
+                    element = {
+                        <GlobalErrorBoundary>
+                            <Suspense fallback={<p>Loading sign up page...</p>}>
+                                <SignUpPage key = {location.pathname} onNavigate = {onNavigate}/>
+                            </Suspense>
+                        </GlobalErrorBoundary>
+                    }
+                />
 
                 <Route
                     path = {routeSegments.logIn}
                     element = {
                         <GlobalErrorBoundary>
-                            <Suspense fallback={<p>Loading tea profiles...</p>}>
+                            <Suspense fallback={<p>Loading sign in page...</p>}>
                                 <LogInPage key = {location.pathname} onNavigate = {onNavigate}/>
                             </Suspense>
                         </GlobalErrorBoundary>

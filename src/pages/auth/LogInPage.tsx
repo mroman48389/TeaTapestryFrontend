@@ -7,11 +7,11 @@ import { PasswordInput } from "@/components/auth/PasswordInput";
 import { Pages, pageIDs } from "../../constants/pages";
 import WavingMascotImg from "../../assets/teacup mascots/waving-teacup-looking-straight-on.webp";
 
-type LoginPageProps = {
+type LogInPageProps = {
     onNavigate: (path: string) => void;
 };
 
-export default function LogInPage({ onNavigate }: LoginPageProps) {
+export default function LogInPage({ onNavigate }: LogInPageProps) {
     const [usernameOrEmail, setUsernameOrEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
