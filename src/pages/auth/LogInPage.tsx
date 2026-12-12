@@ -15,6 +15,8 @@ export default function LogInPage({ onNavigate }: LogInPageProps) {
     const [usernameOrEmail, setUsernameOrEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
+    const signInEnabled = (usernameOrEmail.trim().length > 0) && (password.trim().length > 0);
+
     /* Note that we don't need a "Keep me signed / logged in" checkbox because we set up a 
        refresh token to expire in 7 days automatically on the backend. 
     */
@@ -74,6 +76,7 @@ export default function LogInPage({ onNavigate }: LogInPageProps) {
 
             <button
                 className="auth-btn mt-10"
+                disabled={!signInEnabled}
                 onClick={()=>{}}
             >
                 Sign in
@@ -90,8 +93,6 @@ export default function LogInPage({ onNavigate }: LogInPageProps) {
                     Click here to sign up.
                 </Link> 
             </p>
-
-
 
         </AuthBasePage>
     );

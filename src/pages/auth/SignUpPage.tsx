@@ -7,6 +7,7 @@ import clsx from "clsx";
 import AuthBasePage from "./AuthBasePage";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { Pages, pageIDs } from "../../constants/pages";
+import { getEmailValid, getPasswordRequirements, getPasswordValid } from "@/utils/auth-utils";
 import WavingMascotImg from "../../assets/teacup mascots/waving-teacup-looking-straight-on.webp";
 
 type SignUpPageProps = {
@@ -40,18 +41,11 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
     const liRequirementUnmetClass = "text-moroccan-brown gap-3 ml-7";
     const liRequirementMetClass = "text-gyokuro-green gap-2 ml-6";
 
-    const emailValid =  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const emailValid =  getEmailValid(email);
     const showEmailError = (!emailValid) && (emailInputLeft || submitClicked);
 
-    const passwordRequirements = {
-        isMinLength: password.length >= 8,
-        hasUppercaseLetter: /[A-Z]/.test(password),
-        hasLowercaseLetter: /[a-z]/.test(password),
-        hasNumber: /[0-9]/.test(password),
-        hasSymbol: /[^A-Za-z0-9]/.test(password),
-        hasNoSpaces: !/\s/.test(password),
-    };
-    const passwordValid = Object.values(passwordRequirements).every(Boolean);
+    const passwordRequirements = getPasswordRequirements(password);
+    const passwordValid = getPasswordValid(password)
 
     const signUpEnabled = emailValid && passwordValid;
 
