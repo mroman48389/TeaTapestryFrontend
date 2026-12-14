@@ -12,8 +12,8 @@ type LogInPageProps = {
 };
 
 export default function LogInPage({ onNavigate }: LogInPageProps) {
-    const [usernameOrEmail, setUsernameOrEmail] = useState<string>("");
-    const [password, setPassword] = useState<string>("");
+    const [usernameOrEmail, setUsernameOrEmail] = useState("");
+    const [password, setPassword] = useState("");
 
     const signInEnabled = (usernameOrEmail.trim().length > 0) && (password.trim().length > 0);
 

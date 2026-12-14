@@ -7,7 +7,13 @@ import clsx from "clsx";
 import AuthBasePage from "./AuthBasePage";
 import { PasswordInput } from "@/components/auth/PasswordInput";
 import { Pages, pageIDs } from "../../constants/pages";
-import { getEmailValid, getPasswordRequirements, getPasswordValid } from "@/utils/auth-utils";
+import { 
+    getEmailValid, 
+    getUsernameValid,
+    getDisplayNameValid, 
+    getPasswordRequirements, 
+    getPasswordValid 
+} from "@/utils/auth-utils";
 import WavingMascotImg from "../../assets/teacup mascots/waving-teacup-looking-straight-on.webp";
 
 type SignUpPageProps = {
@@ -16,12 +22,20 @@ type SignUpPageProps = {
 
 export default function SignUpPage({ onNavigate }: SignUpPageProps) {
     const [emailInputLeft, setEmailInputLeft] = useState(false);
-    const [email, setEmail] = useState<string>("");
-    const [username, setUsername] = useState<string>("");
-    const [displayName, setDisplayName] = useState<string>("");
-    const [passwordInputTouched, setPasswordInputTouched] = useState(false);
-    const [password, setPassword] = useState<string>("");
-    const [confirmPassword, setConfirmPassword] = useState<string>("");
+    const [email, setEmail] = useState("");
+
+    const [usernameInputLeft, setUsernameInputLeft] = useState(false);
+    const [username, setUsername] = useState("");
+
+    const [displayNameInputLeft, setDisplayNameInputLeft] = useState(false)
+    const [displayName, setDisplayName] = useState("");
+
+    const [passwordInputTouched, setPasswordInputLeft] = useState(false);
+    const [password, setPassword] = useState("");
+
+    const [confirmPasswordInputLeft, setConfirmPasswordInputLeft] = useState(false);
+    const [confirmPassword, setConfirmPassword] = useState("");
+
     const [submitClicked, setSubmitClicked] = useState(false);
 
     const handleEmailInputLeft = () => {
@@ -30,9 +44,27 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
         }
     };
 
+    const handleUsernameInputLeft = () => {
+        if (username.length > 0) {
+            setUsernameInputLeft(true);
+        }
+    }
+
+    const handleDisplayNameInputLeft = () => {
+        if (displayName.length > 0) {
+            setDisplayNameInputLeft(true);
+        }
+    };
+
     const handlePasswordChanged = (e: ChangeEvent<HTMLInputElement>) => {
-        setPasswordInputTouched(true);
+        setPasswordInputLeft(true);
         setPassword(e.target.value);
+    };
+
+    const handleDConfirmPasswordInputLeft = () => {
+        if (confirmPassword.length > 0) {
+            setConfirmPasswordInputLeft(true);
+        }
     };
 
     const circleRoundedClass = "text-moroccan-brown size-2!";
@@ -41,13 +73,25 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
     const liRequirementUnmetClass = "text-moroccan-brown gap-3 ml-7";
     const liRequirementMetClass = "text-gyokuro-green gap-2 ml-6";
 
+    const inputInvalidClass = "text-red-600";
+    const inputNotesBaseClass = "text--helper mt-1";
+
     const emailValid =  getEmailValid(email);
     const showEmailError = (!emailValid) && (emailInputLeft || submitClicked);
+
+    const usernameValid = getUsernameValid(username);
+    const showUsernameError = (!usernameValid) && (usernameInputLeft || submitClicked);
+
+    const displayNameValid = getDisplayNameValid(displayName);
+    const showDisplayNameError = (!displayNameValid) && (displayNameInputLeft || submitClicked);
 
     const passwordRequirements = getPasswordRequirements(password);
     const passwordValid = getPasswordValid(password)
 
-    const signUpEnabled = emailValid && passwordValid;
+    const confirmPasswordValid = (confirmPassword === password);
+    const showConfirmPasswordError = (!confirmPasswordValid) && (confirmPasswordInputLeft || submitClicked);
+
+    const signUpEnabled = emailValid && usernameValid && displayNameValid && passwordValid && confirmPasswordValid;
 
     return (
         <AuthBasePage 
@@ -73,7 +117,12 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 {
                     showEmailError && 
 
-                    <p className="text--helper text-red-700 mt-1">
+                    <p                     
+                        className={`
+                            ${inputNotesBaseClass} 
+                            ${(!emailValid) ? inputInvalidClass : ""}
+                        `}
+                    >
                         Please enter a valid email address.
                     </p>
                 }
@@ -89,10 +138,16 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                     className="h-10 mt-1 w-full resize-none overflow-auto"
                     maxLength={30}
                     onChange={(e) => setUsername(e.target.value)}
+                    onBlur={handleUsernameInputLeft}
                     value={username}
                 />
 
-                <p className="text--helper mt-1">
+                <p                     
+                    className={`
+                        ${inputNotesBaseClass} 
+                        ${showUsernameError ? inputInvalidClass : ""}
+                    `}
+                >
                     3-30 characters. Letters, numbers, underscores, and hyphens are allowed.
                 </p>
             </div>
@@ -107,10 +162,16 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                     className="h-10 mt-1 w-full resize-none overflow-auto"
                     maxLength={30}
                     onChange={(e) => setDisplayName(e.target.value)}
+                    onBlur={handleDisplayNameInputLeft}
                     value={displayName}
                 />
 
-                <p className="text--helper mt-1">
+                <p 
+                    className={`
+                        ${inputNotesBaseClass} 
+                        ${showDisplayNameError ? inputInvalidClass : ""}
+                    `}
+                >
                     1-30 characters. Letters, numbers, spaces, underscores, hyphens, and apostrophes are allowed.
                 </p>
             </div>
@@ -142,15 +203,15 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                             <li 
                                 className={`
                                     ${liRequirementBaseClass} 
-                                    ${passwordRequirements.isMinLength ? liRequirementMetClass : liRequirementUnmetClass}
+                                    ${passwordRequirements.isTargetLength ? liRequirementMetClass : liRequirementUnmetClass}
                                 `}
                             >
                                 {
-                                    passwordRequirements.isMinLength ? 
+                                    passwordRequirements.isTargetLength ? 
                                     <CheckRounded className={checkRoundedClass}/> : 
                                     <CircleRounded className={circleRoundedClass}/>
                                 }
-                                <span>8+ characters</span>
+                                <span>8-128 characters</span>
                             </li>
                                 
                             <li 
@@ -224,12 +285,22 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                     className="h-10 mt-1 w-full resize-none"
                     maxLength={30}
                     onChange={(e) => setConfirmPassword(e.target.value)}
+                    onBlur={handleDConfirmPasswordInputLeft}
                     value={confirmPassword}
                 />
 
-                {/* <small data-testid={`char-counter-${String(userTeaProfileNotesField)}`} className="text--small text-right opacity-70">
-                    {maxChars - notes[userTeaProfileNotesField].length} characters left
-                </small> */}
+                {
+                    showConfirmPasswordError && 
+
+                    <p 
+                        className={`
+                            ${inputNotesBaseClass} 
+                            ${(!confirmPasswordValid) ? inputInvalidClass : ""}
+                        `}
+                    >
+                        Passwords do not match.
+                    </p>
+                }
             </div>
 
             <button
