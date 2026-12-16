@@ -1,6 +1,8 @@
 /*  pageIDs: A constant object that maps semantic page identifiers (the keys) to symbolic string values.
     These values act as stable, type-safe keys for routing, metadata, analytics, and onboarding logic. */
 export const pageIDs = {
+    home                  : 'HOME', 
+
     whatIsTea             : 'WHAT_IS_TEA',
     whereDoesTeaComeFrom  : 'WHERE_DOES_TEA_COME_FROM',
     growingAndProcessing  : 'GROWING_AND_PROCESSING',
@@ -11,10 +13,11 @@ export const pageIDs = {
     teaTerminology        : 'TEA_TERMINOLOGY',
     FAQs                  : 'FAQS',
     
-    home                  : 'HOME', 
     about                 : 'ABOUT',
     whatsNew              : 'WHATS_NEW',
     contact               : 'CONTACT',
+    privacyPolicy         : 'PRIVACY_POLICY',
+    termsOfUse            : 'TERMS_OF_USE',
 
     authTesting           : 'AUTH_TESTING',
     logIn                 : 'LOG_IN',
@@ -28,6 +31,8 @@ export const pageIDs = {
 } as const;
   
 export const routeSegments = {
+    home                 : 'home',
+
     whatIsTea            : 'what-is-tea',
     whereDoesTeaComeFrom : 'where-does-tea-come-from',
     growingAndProcessing : 'growing-and-processing',
@@ -38,10 +43,11 @@ export const routeSegments = {
     teaTerminology       : 'tea-terminology',
     FAQs                 : 'FAQs',
 
-    home                 : 'home',
     about                : 'about',
     whatsNew             : 'whats-new',
     contact              : 'contact',
+    privacyPolicy         : 'privacy-policy',
+    termsOfUse            : 'terms-of-use',
 
     authTesting           : 'auth-testing',
     logIn                 : 'log-in',
@@ -75,6 +81,14 @@ interface PageMeta {
 
 /*  Pages: A metadata map providing full  IntelliSense, compile-time validation, and centralized control over page behavior. */
 export const Pages: Record<typeof pageIDs[PageKey], PageMeta> = {
+    /* Use /home instead of / so we can click on Home if we start the app on something other than Home. */
+    [pageIDs.home]: {
+        title : 'Home',
+        path  : `/${routeSegments.home}`
+    },
+
+    /* App routes */
+
     [pageIDs.whatIsTea]: {
         title : 'What is tea?',
         path  : `/${routeSegments.whatIsTea}`
@@ -119,12 +133,8 @@ export const Pages: Record<typeof pageIDs[PageKey], PageMeta> = {
         title : 'FAQs',
         path  : `/${routeSegments.FAQs}`
     },
-    
-    /* Use /home instead of / so we can click on Home if we start the app on something other than Home. */
-    [pageIDs.home]: {
-        title : 'Home',
-        path  : `/${routeSegments.home}`
-    },
+
+    /* Site routes */
 
     [pageIDs.about]: {
         title : 'About',
@@ -140,6 +150,18 @@ export const Pages: Record<typeof pageIDs[PageKey], PageMeta> = {
         title : 'Contact',
         path  : `/${routeSegments.contact}`
     },
+
+    [pageIDs.privacyPolicy]: {
+        title : 'Privacy policy',
+        path  : `/${routeSegments.privacyPolicy}`
+    },
+
+    [pageIDs.termsOfUse]: {
+        title : 'Terms of use',
+        path  : `/${routeSegments.termsOfUse}`
+    },
+    
+    /* Auth routes */
 
     [pageIDs.authTesting]: {
         title : 'Auth testing',
@@ -175,6 +197,8 @@ export const Pages: Record<typeof pageIDs[PageKey], PageMeta> = {
         title : 'Password reset expired',
         path  : `${AUTH_PREFIX}/${routeSegments.passwordResetExpired}`
     },
+
+    /* Not found */
 
     [pageIDs.notFound]: {
         title : 'Not found',

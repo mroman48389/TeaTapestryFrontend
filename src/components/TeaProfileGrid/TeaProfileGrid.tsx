@@ -78,23 +78,27 @@ export function TeaProfileGrid({ teaProfile }: TeaProfileGridProps) {
     return (
         <>
             {
-                isLoggedIn ? 
+                isLoggedIn 
+                
+                ? 
             
-                    <div className="my-3 flex items-center space-x-2">
-                        <Checkbox 
-                            id="add-my-own-notes" 
-                            className="text--body" 
-                            checked={addNotes} 
-                            onCheckedChange={checked => setAddNotes(checked === true)}
-                />
+                <div className="my-3 flex items-center space-x-2">
+                    <Checkbox 
+                        id="add-my-own-notes" 
+                        className="text--body" 
+                        checked={addNotes} 
+                        onCheckedChange={checked => setAddNotes(checked === true)}
+                    />
 
-                        <label
-                            htmlFor="add-my-own-notes"
-                            className="text--body"
-                >
-                            Add my own notes
-                        </label>
-                    </div> : 
+                    <label
+                        htmlFor="add-my-own-notes"
+                        className="text--body"
+                    >
+                        Add my own notes
+                    </label>
+                </div> 
+                
+                : 
 
                 null
             }

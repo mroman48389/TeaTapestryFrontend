@@ -72,8 +72,12 @@
     letter-spacing: var(--tracking-small);
 }
 
+@utility text--helper-color {
+    color: var(--text-helper-color); 
+}
+
 @utility text--helper {
-    @apply font-body text-moroccan-brown;
+    @apply font-body text--helper-color;
 
     font-size: var(--text-helper);
     line-height: var(--leading-helper);

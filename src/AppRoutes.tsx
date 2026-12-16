@@ -14,9 +14,6 @@ const TeaProfilesPage = lazy(() => import("./pages/TeaProfilesPage"));
 const TeawarePage = lazy(() => import("./pages/TeawarePage"));
 const TeaTerminologyPage = lazy(() => import("./pages/TeaTerminologyPage"));
 const FAQsPage = lazy(() => import("./pages/FAQsPage"));
-const AboutPage = lazy(() => import("./pages/AboutPage"));
-const WhatsNewPage = lazy(() => import("./pages/WhatsNewPage"));
-const ContactPage = lazy(() => import("./pages/ContactPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export function AppRoutes() {
@@ -63,10 +60,6 @@ export function AppRoutes() {
                 <Route path={routeSegments.teaware} element={<TeawarePage />} />
                 <Route path={routeSegments.teaTerminology} element={<TeaTerminologyPage />} />
                 <Route path={routeSegments.FAQs} element={<FAQsPage />} />
-
-                <Route path={routeSegments.about} element={<AboutPage />} />
-                <Route path={routeSegments.whatsNew} element={<WhatsNewPage />} />
-                <Route path={routeSegments.contact} element={<ContactPage />} />
 
                 <Route path={Pages[pageIDs.notFound].path} element={<NotFoundPage />} />
             </Routes>

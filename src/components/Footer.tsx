@@ -5,10 +5,11 @@ import { SidebarSettingType } from "@/constants/app";
 
 type FooterProps = {
     sidebarOpen: boolean;
-} & ComponentPropsWithoutRef<"nav">;
+    fullScreen?: boolean;
+} & ComponentPropsWithoutRef<"footer">;
 
 export default function Footer(props: FooterProps) {
-    const { sidebarOpen, ...rest } = props;
+    const { sidebarOpen, fullScreen = false, ...rest } = props;
 
     /* Make sure any changes to the dimensions of this component are reflected in the Suspense 
        that wraps it where it is used! We need to avoid layout shifts when lazy loading and
@@ -16,7 +17,7 @@ export default function Footer(props: FooterProps) {
     return (
         <footer 
             data-testid="footer"
-            className={`footer ${getSidebarWidthOrMarginLeft(sidebarOpen, SidebarSettingType.MarginLeft)}`} 
+            className={`footer ${fullScreen ? "w-full" : getSidebarWidthOrMarginLeft(sidebarOpen, SidebarSettingType.MarginLeft)}`} 
             {...rest}
         >
             <div className="ml-10">

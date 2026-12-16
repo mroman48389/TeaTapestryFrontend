@@ -11,7 +11,7 @@
 
 ## 1. When To Lazy Load a Component
 
-> Lazy load components that are 
+> Components that exhibit the following traits may benefit from lazy loading:
 >
 >    1. Not needed on first paint.
 >    2. Intensive.
@@ -30,6 +30,17 @@
 >    3. Cause strange behavior.
 >    4. Delay interactions.
 >    5. Make the app feel slower.
+>
+> Decision tree:
+>
+>    1. Is the component a page / route? Yes --> lazy load. No --> next step.
+>       -Exceptions: landing page, lazy loaded groups of pages / routes
+>       -Ignore page complexity.
+>    2. Is the component immediately needed when its parent renders? Yes --> don't lazy load. No --> next step.
+>    3. Is the component expensive? Yes --> lazy load. No --> Next step.
+>    4. Is the component only display after a user interaction? Yes --> lazy load. No --> Don't lazy load.
+>
+> You should still measure with Lighthouse every so often to ensure exceptions aren't needed.
 
 ## 2. Lazy Loading Benefits Beyond Lighthouse Scores
 

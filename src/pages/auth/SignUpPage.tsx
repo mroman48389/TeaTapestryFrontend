@@ -2,7 +2,7 @@ import { ChangeEvent, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 import { CircleRounded, CheckRounded } from '@mui/icons-material';
-import clsx from "clsx";
+import { Checkbox } from "@/components/ui/checkbox";
 
 import AuthBasePage from "./AuthBasePage";
 import { PasswordInput } from "@/components/auth/PasswordInput";
@@ -27,6 +27,8 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
     const [usernameInputLeft, setUsernameInputLeft] = useState(false);
     const [username, setUsername] = useState("");
 
+    const [useUsernameForDisplayName, setUseUsernameForDisplayName] = useState(true);
+
     const [displayNameInputLeft, setDisplayNameInputLeft] = useState(false)
     const [displayName, setDisplayName] = useState("");
 
@@ -35,6 +37,8 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
 
     const [confirmPasswordInputLeft, setConfirmPasswordInputLeft] = useState(false);
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    const [acceptsPrivacyPolicyAndTerms, setAcceptsPrivacyPolicyAndTerms] = useState(false);
 
     const [submitClicked, setSubmitClicked] = useState(false);
 
@@ -75,6 +79,7 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
 
     const inputInvalidClass = "text-red-600";
     const inputNotesBaseClass = "text--helper mt-1";
+    const inputLabelBaseClass = "text--body mt-5";
 
     const emailValid =  getEmailValid(email);
     const showEmailError = (!emailValid) && (emailInputLeft || submitClicked);
@@ -91,7 +96,13 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
     const confirmPasswordValid = (confirmPassword === password);
     const showConfirmPasswordError = (!confirmPasswordValid) && (confirmPasswordInputLeft || submitClicked);
 
-    const signUpEnabled = emailValid && usernameValid && displayNameValid && passwordValid && confirmPasswordValid;
+    const signUpEnabled = 
+        emailValid && 
+        usernameValid && 
+        (displayNameValid || useUsernameForDisplayName) && 
+        passwordValid && 
+        confirmPasswordValid &&
+        acceptsPrivacyPolicyAndTerms;
 
     return (
         <AuthBasePage 
@@ -128,7 +139,7 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 }
             </div>
 
-            <p className="text--body mt-5">
+            <p className={inputLabelBaseClass}>
                 Username
             </p>
 
@@ -152,7 +163,34 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 </p>
             </div>
 
-            <p className="text--body mt-5">
+            <div className="flex flex-col gap-1">
+                <div className="mt-5 flex items-center space-x-2">
+                    <Checkbox 
+                        id="use-username-as-display-name" 
+                        className="text--small" 
+                        checked={useUsernameForDisplayName} 
+                        onCheckedChange={checked => setUseUsernameForDisplayName(checked === true)}
+                    />
+
+                    <label
+                        htmlFor="use-username-as-display-name"
+                        className="text--small"
+                    >
+                        Use Username for Display name 
+                    </label>
+                </div> 
+
+                <p className={inputNotesBaseClass}>
+                    You can change this later under Profile Settings.
+                </p>
+            </div>
+
+            <p 
+                className={`
+                    ${inputLabelBaseClass} 
+                    ${useUsernameForDisplayName ? "text--helper-color" : ""}
+                `}
+            >
                 Display name
             </p>
 
@@ -160,6 +198,7 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 <Input
                     data-testid="username-email-input"
                     className="h-10 mt-1 w-full resize-none overflow-auto"
+                    disabled={useUsernameForDisplayName}
                     maxLength={30}
                     onChange={(e) => setDisplayName(e.target.value)}
                     onBlur={handleDisplayNameInputLeft}
@@ -169,14 +208,14 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 <p 
                     className={`
                         ${inputNotesBaseClass} 
-                        ${showDisplayNameError ? inputInvalidClass : ""}
+                        ${(showDisplayNameError && (!useUsernameForDisplayName)) ? inputInvalidClass : ""}
                     `}
                 >
                     1-30 characters. Letters, numbers, spaces, underscores, hyphens, and apostrophes are allowed.
                 </p>
             </div>
 
-            <p className="text--body mt-5">
+            <p className={inputLabelBaseClass}>
                 Password
             </p>
 
@@ -275,7 +314,7 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                 }
             </div>
 
-            <p className="text--body mt-5">
+            <p className={inputLabelBaseClass}>
                 Confirm password
             </p>
 
@@ -302,6 +341,44 @@ export default function SignUpPage({ onNavigate }: SignUpPageProps) {
                     </p>
                 }
             </div>
+
+            <div className="mt-5 flex items-center space-x-2">
+                <Checkbox 
+                    id="accepts-privacy-policy-and-terms-of-use" 
+                    className="text--small" 
+                    checked={acceptsPrivacyPolicyAndTerms} 
+                    onCheckedChange={checked => setAcceptsPrivacyPolicyAndTerms(checked === true)}
+                />
+
+                <label
+                    htmlFor="accepts-privacy-policy-and-terms-of-use"
+                    className="text--small"
+                >
+                    I accept the&nbsp;
+
+                    <Link 
+                        className="link" 
+                        to={Pages[pageIDs.privacyPolicy].path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Privacy Policy
+                    </Link> 
+
+                    &nbsp;and&nbsp;
+                    
+                    <Link 
+                        className="link" 
+                        to={Pages[pageIDs.termsOfUse].path}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Terms of Use
+                    </Link> 
+
+                    .
+                </label>
+            </div> 
 
             <button
                 className={"auth-btn mt-10"}

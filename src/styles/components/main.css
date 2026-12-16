@@ -1,3 +1,13 @@
+/* mt-nav: Use a margin to push <main> down from the fixed top
+   navbar so it starts in the right place. 
+
+   min-w-0: We want pages to grow naturally vertically as needed with content but 
+   always fit the viewport horizontally, containing wide elements rather than 
+   allowing them to grow the page. To accomplish this, we use min-w-0 in 
+   all views. That way, if, for example, we have a very wide table, then on
+   a small phone screen, the table will not cause a horizontal scrollbar 
+   to appear across the entire page. Instead, we can use a scrollbar on
+   the table itself. */
 @utility main {
-    @apply mt-nav flex-1 ml-1 px-5 pb-20 pt-3 overflow-y-auto;
+    @apply mt-nav flex-1 min-w-0 ml-1 px-5 pb-20 pt-3;
 }
